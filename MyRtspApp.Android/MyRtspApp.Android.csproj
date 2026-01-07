@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ApplicationId>com.CompanyName.AvaloniaTest</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AndroidResource Include="Icon.png">
+      <Link>Resources\drawable\Icon.png</Link>
+    </AndroidResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" Version="11.3.10" />
+    <PackageReference Include="GstSharpBundle" Version="1.24.3-preview6" />
+    <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MyRtspApp\MyRtspApp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Java\org\freedesktop\gstreamer\" />
+  </ItemGroup>
+	<ItemGroup>
+		<AndroidNativeLibrary Include="GstreamerLibs\arm64-v8a\*.so">
+			<Link>libs\arm64-v8a\%(Filename)%(Extension)</Link>
+			<Abi>arm64-v8a</Abi>
+		</AndroidNativeLibrary>
+	</ItemGroup>
+	<ItemGroup>
+		<AndroidNativeLibrary Include="GstreamerLibs\arm64-v8a\*.so">
+			<Link>libs\arm64-v8a\%(Filename)%(Extension)</Link>
+			<Abi>arm64-v8a</Abi>
+		</AndroidNativeLibrary>
+	</ItemGroup>
+	<ItemGroup>
+		<AndroidJavaSource Include="Java\org\freedesktop\gstreamer\GStreamer.java" />
+	</ItemGroup>
+</Project>

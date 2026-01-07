@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:MyRtspApp.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="MyRtspApp.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+	<Grid RowDefinitions="*, Auto">
+		<Image Grid.Row="0"
+			   Source="{Binding VideoFrame}"
+			   Stretch="Uniform"
+			   HorizontalAlignment="Center"
+			   VerticalAlignment="Center"/>
+
+		<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+			<TextBox Text="{Binding RtspUrl}" Width="300" Margin="0,0,10,0"/>
+			<Button Command="{Binding PlayCommand}" Content="Play"/>
+			<Button Command="{Binding StopCommand}" Content="Stop"/>
+		</StackPanel>
+	</Grid>
+</UserControl>
